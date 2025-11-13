@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>위스키 초보자를 위한 가이드</title>  
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0; 
+            padding: 20px; 
+            line-height: 1.6; 
+            background-color: #f0f2f5; 
+        }
+        .container { 
+            max-width: 800px; 
+            margin: auto; 
+            background-color: #ffffff; 
+            padding: 2.5rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+        }
+        h1, h2 { 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 10px; 
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            margin-top: 0;
+        }
+        .category-list {
+            padding-left: 0; 
+            list-style-type: none; 
+        }
+        .category-list li {
+            margin-bottom: 12px; 
+        }
+        .category-list li a {
+            display: block; 
+            border: 1px solid #e0e0e0; 
+            padding: 16px 20px; 
+            border-radius: 8px; 
+            background-color: #fafafa; 
+            
+            color: #333; 
+            font-size: 1.1em;
+            font-weight: 500;
+            text-decoration: none; 
+            
+            transition: all 0.2s ease-in-out; 
+        }
+        .category-list li a:hover {
+            border-color: #007bff; 
+            background-color: #ffffff; 
+            color: #007bff; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08); 
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1> 위스키 초보자를 위한 가이드에 오신 것을 환영합니다!</h1>
+
+        <ul class="category-list">
+            <li>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeDH4IhQPZXByMn_DlKSDg9B6m0TagbTTJj7r13elQRfR2wEg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+                    이 웹사이트 평가하기
+                </a>
+            </li>
+        </ul>
+
+        <h2>카테고리</h2>
+        <ul class="category-list">
+            <li><a href="{{ url_for('go_what_is_whisky') }}">1. 위스키란?</a></li>
+            <li><a href="{{ url_for('go_storage_tips') }}">2. 위스키 보관 방법과 구매 팁</a></li>
+            <li><a href="{{ url_for('go_glass') }}">3. 위스키 잔의 종류와 세척방법</a></li>
+            <li><a href="{{ url_for('go_whisky_note') }}">4. 위스키 노트</a></li>
+            <li><a href="{{ url_for('go_whisky_tasting') }}">5. 위스키 시음법</a></li>
+            <li><a href="{{ url_for('go_classification_method') }}">6-1. 위스키의 분류법 (원료 및 제조 방식)</a></li>
+            <li><a href="{{ url_for('go_classification_flavor') }}">6-2. 위스키의 분류법 (풍미에 따른 분류)</a></li>
+            <li><a href="{{ url_for('go_whisky_snack') }}">7. 위스키 종류에 따른 안주 추천</a></li>
+            <li><a href="{{ url_for('go_whisky_recommend') }}">8. 초보자에게 가격대별 종류별 위스키 추천</a></li>
+        </ul>
+    </div>
+</body>
+</html>

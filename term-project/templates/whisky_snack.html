@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>7. 위스키 종류별 안주 추천</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6; 
+            background-color: #f0f2f5;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: auto;
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1, h2 { 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 10px; 
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        h1 { margin-top: 0; }
+        .snack-form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .snack-form fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+        .snack-form legend {
+            font-size: 1.25em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .snack-form .radio-group {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .snack-form .radio-label {
+            display: block;
+            background-color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-grow: 1;
+            text-align: center;
+        }
+        .snack-form input[type="radio"] {
+            display: none;
+        }
+        .snack-form input[type="radio"]:checked + .radio-label {
+            background-color: #e6f7ff;
+            border-color: #007bff;
+            font-weight: bold;
+        }
+        .snack-form button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+        .snack-form button:hover {
+            background-color: #0056b3;
+        }
+        .results-box {
+            background-color: #f0f8ff;
+            border: 1px solid #cce5ff;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .results-box h2 {
+            margin-top: 0;
+            border-bottom: 1px solid #cce5ff;
+        }
+        .results-box ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+        .results-box li {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        .button-wrapper {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: #ffffff !important; 
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.2s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            text-decoration: none; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>7. 위스키 종류별 안주 추천</h1>
+        <p>
+            위스키는 어떤 안주랑 먹어도 상관이 없습니다. 본인의 취향대로 즐기는 것이 가장 좋습니다.
+            <br>다만, 위스키 테이스팅을 할 때 안주의 향과 맛이 너무 강하면 위스키 본연의 향을 느끼는 데 방해가 될 수 있습니다.
+            <br>'물'이 가장 좋은 안주라고 생각하지만, 강한 도수의 술만 계속 마시면 속을 버릴 수 있으므로 간단한 안주를 곁들여 위를 보호하는 것도 중요합니다.
+            <br>
+            <br>이 페이지에서는 '6-2'에서 배운 주요 풍미 프로필(셰리, 버번, 피트)을 기준으로, 위스키의 맛을 해치지 않으면서도 풍미를 더욱 살려주는 안주들을 추천해 드립니다.
+        </p>
+        <form class="snack-form" action="{{ url_for('go_whisky_snack') }}" method="POST">
+            <fieldset>
+                <legend>어떤 풍미의 위스키와 어울리는 안주를 찾으시나요?</legend>
+                <div class="radio-group">
+                    <input type="radio" id="flavor_sherry" name="flavor" value="셰리위스키" required>
+                    <label for="flavor_sherry" class="radio-label">🍇 셰리 (Sherry)</label>
+
+                    <input type="radio" id="flavor_bourbon" name="flavor" value="버번위스키">
+                    <label for="flavor_bourbon" class="radio-label">🍯 버번 (Bourbon)</label>
+
+                    <input type="radio" id="flavor_peat" name="flavor" value="피트위스키">
+                    <label for="flavor_peat" class="radio-label">🔥 피트 (Peat)</label>
+                </div>
+                <button type="submit">추천 안주 보기</button>
+            </fieldset>
+        </form>
+
+        {% if results %}
+        <div class="results-box">
+
+            <h2>'{{ flavor_key }}'와 어울리는 안주</h2>
+            <ul>
+                {% for snack in results %}
+                <li>{{ snack }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="button-wrapper">
+            <a href="{{ url_for('whisky_guide_page') }}" class="btn-primary">위스키 초보자를 위한 가이드로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>

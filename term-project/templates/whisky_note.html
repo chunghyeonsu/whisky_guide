@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>4. 위스키 노트</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6; 
+            background-color: #f0f2f5;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: auto;
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1, h2 { 
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px; 
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        h1 { margin-top: 0; }
+        h3 {
+            border-bottom: none;
+            font-size: 1.25em;
+            background-color: #f9f9f9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 1.5rem; 
+            margin-bottom: 1rem;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .download-box {
+            background-color: #e6f7ff;
+            border: 1px solid #b3e0ff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .download-box a {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.2s;
+            display: inline-block
+        }
+        .download-box a:hover {
+            background-color: #0056b3;
+            text-decoration: none;
+        }
+        .button-wrapper {
+            text-align: center;
+            margin-top: 30px; 
+            padding-top: 20px;
+            border-top: 2px solid #eee; 
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: #ffffff !important;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.2s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            text-decoration: none; 
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>4. 위스키 노트</h1>
+        <p>
+            '위스키 노트'는 위스키를 마시면서 느낀 점을 기록하여 일종의 '시음 일기'입니다.
+            <br>처음에는 어렵게 느껴질 수 있지만, 아래의 간단한 6가지 항목을 따라가다 보면 누구나 쉽게 자신만의 노트를 완성할 수 있습니다.
+            <br><a href="{{ url_for('go_whisky_tasting') }}">5. 위스키 시음법</a>과 같이 보면 더욱 도움이 됩니다.
+            <br>밑에 있는 '초보자를 위한 위스키노트'를 다운 받아 위스키를 마실 때 작성해보시면 좋습니다.
+        </p>
+        
+        <h2>초보자를 위한 6단계 작성법</h2>
+
+        <h3>1. 색상(color)</h3>
+        <p>
+            위스키를 잔에 따르고, 흰 배경에 비춰 색상을 관찰합니다.
+            <br>색상은 위스키가 어떤 오크통에서 숙성되었는지(예: 셰리오크통은 어두움, 버번 오크통은 밝음)를 짐작하게 해주는 첫 번째 단서입니다.
+            <br>다만 요즘에 나오는 대부분의 위스키는 상품성을 위해 식용 캐러멜 색소를 타서, 같은 위스키는 똑같은 색을 유지하게 합니다. 이를 피하고 위스키의 색을 즐기고 싶다면, 위스키 라벨에 'Natural Color' 라고 쓰여 있는 위스키를 사면 됩니다.
+        </p>
+
+        <h3>2. 향기(nosing)</h3>
+        <p>
+            가장 중요하고 재미있는 단계입니다. 잔을 가볍게 흔들고 코를 가까이 가져가 향을 맡습니다.
+            <br>과일, 고소함, 스모키 등은 초보자가 향을 구분할 수 있도록 도와주는 좋은 가이드가 됩니다.
+        </p>
+
+        <h3>3. 맛(taste)</h3>
+        <p>
+            위스키를 한 모금 입에 머금고, 혀 전체로 굴려봅니다.
+            <br>단맛, 짠맛, 쓴맛, 매운맛 중 가장 강하게 느껴지는 것을 찾아보세요. 향에서 맡았던 '바닐라'가 맛에서는 '달콤함'으로 느껴질 수 있습니다.
+        </p>
+
+        <h3>4. 질감 및 개성</h3>
+        <p>
+            위스키가 입안에서 느껴지는 무게감이나 자극을 의미합니다.
+            물이 묽다면(가벼움), 우유는 진합니다(무거움/오일리함). 처음 느껴지는 맛을 직관적으로 표현해 보세요.
+        </p>
+
+        <h3>5. 피니쉬(finish) - 여운</h3>
+        <p>
+            위스키를 삼키고 난 후, 입과 코에 남아있는 향과 여운입니다.
+            <br>이 여운이 금방 사라지는지, 아니면 1분 이상 길게 이어지는지를 확인합니다.
+        </p>
+
+        <h3>6. 총평</h3>
+        <p>
+            모든 과정을 마친 후의 종합 평가입니다.
+            <br>종합적으로 자신의 만족도를 표현하고, "생각보다 달콤하고 부드러웠다"처럼 자신만의 한 줄 요약을 남겨보세요.
+        </p>
+
+        <div class="download-box">
+            <h2>위스키 노트 PDF 파일 다운로드</h2>
+            <p>
+                위에서 설명한 항목들이 정리된 PDF 파일입니다.
+                <br>위스키를 마실 때 이 노트를 인쇄하여 참고하세요!
+            </p>
+            <br>
+            <a href="{{ url_for('static', filename='files/whisky_note_beginner.pdf') }}" download>
+            초보자를 위한 위스키노트.pdf 다운로드
+            </a>
+        </div>
+
+        <div class="button-wrapper">
+            <a href="{{ url_for('whisky_guide_page') }}" class="btn-primary">위스키 초보자를 위한 가이드로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>

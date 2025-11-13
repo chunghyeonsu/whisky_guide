@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>위스키 초보자를 위한 가이드 성인 인증</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center; 
+            align-items: center;    
+            min-height: 100vh; 
+            margin: 0;
+            line-height: 1.6;
+        }
+        .form-container {
+            background-color: #ffffff;
+            padding: 2.5rem; 
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 400px; 
+            text-align: center;
+            box-sizing: border-box; 
+        }
+
+        .form-container h2 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .form-container p {
+            color: #555;
+            margin-bottom: 2rem;
+        }
+        .form-container form {
+            display: flex;
+            flex-direction: column; 
+            gap: 15px; 
+        }
+        .form-container label {
+            font-weight: bold;
+            color: #444;
+            text-align: left;
+            margin-bottom: -5px; 
+        }
+
+        .form-container input[type="number"] {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .form-container button {
+            background-color: #007bff; 
+            color: white;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .form-container button:hover {
+            background-color: #0056b3; 
+        }
+        .error-message {
+            color: #D8000C; 
+            background-color: #FFD2D2; 
+            border: 1px solid #D8000C;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+    <h2>위스키 초보자를 위한 가이드 입장</h2>
+    <p> 이 웹사이트는 성인만 이용 가능합니다. 출생연도를 입력하세요.</p>
+
+    {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+    {% endif %}
+
+    <form action="/age_check" method="POST">
+        
+        <label for="birth_year">출생연도 : </label>
+        
+        <input type="number" id="birth_year" name="birth_year" placeholder="예 : 2004">
+
+        <button type="submit">입장하기</button>
+    </form>
+</body>
+</html>

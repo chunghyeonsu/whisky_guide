@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>8. 위스키 추천</title>
+    <style>
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6; 
+            background-color: #f0f2f5;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: auto;
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1, h2 { 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 10px; 
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        h1 { margin-top: 0; }
+        .recommend-form {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+        .recommend-form .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .recommend-form label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .recommend-form input[type="number"],
+        .recommend-form select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .recommend-form .form-actions {
+            grid-column: 1 / -1; 
+        }
+        .recommend-form button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+        .recommend-form button:hover {
+            background-color: #0056b3;
+        }
+        .results-box {
+            background-color: #f0f8ff;
+            border: 1px solid #cce5ff;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .results-box h2 {
+            margin-top: 0;
+            border-bottom: 1px solid #cce5ff;
+        }
+        .results-box ul {
+            padding-left: 0;
+            list-style-type: none;
+            margin-bottom: 0;
+        }
+        .results-box li {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            padding: 15px;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .results-box li strong {
+            color: #0056b3;
+            font-size: 1.15em;
+        }
+        .results-box .no-results {
+            font-weight: bold;
+            color: #555;
+            text-align: center;
+            padding: 20px;
+        }
+        .button-wrapper {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: #ffffff !important; 
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.2s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            text-decoration: none; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>8. 가격대별 / 종류별 위스키 추천</h1>
+        
+        <p><strong>(2025년 11월 12일 기준 데일리샷 최저가 반영)</strong></p>
+        <p>
+            원하는 가격이나 위스키의 종류를 선택하여 검색하세요.
+            <br>가격은 입력한 금액의 <strong>(+- 20,000원)</strong> 범위 내에서 검색됩니다.
+            <br><strong>가격이나 종류 중 하나만 입력해도 검색할 수 있습니다.</strong>
+        </p>
+        <form class="recommend-form" action="{{ url_for('go_whisky_recommend') }}" method="POST">
+            
+            <div class="form-group">
+                <label for="price">희망 가격 (원):</label>
+                <input type="number" id="price" name="price" 
+                       placeholder="예: 80000 (비워두면 가격 무관)" 
+                       value="{{ input_price or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="type">위스키 종류:</label>
+                <select id="type" name="type">
+                    <option value="" {% if not input_type %}selected{% endif %}>-- 종류 선택 (비워두면 종류 무관) --</option>
+                    <option value="블렌디드" {% if input_type == '블렌디드' %}selected{% endif %}>블렌디드</option>
+                    <option value="셰리 캐스크" {% if input_type == '셰리 캐스크' %}selected{% endif %}>셰리 캐스크</option>
+                    <option value="버번" {% if input_type == '버번' %}selected{% endif %}>버번</option>
+                    <option value="피트" {% if input_type == '피트' %}selected{% endif %}>피트</option>
+                    <option value="믹스" {% if input_type == '믹스' %}selected{% endif %}>믹스(다양한 케스크 활용한 싱글몰트)</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">추천 위스키 검색</button>
+            </div>
+        </form>
+
+        {% if request.method == 'POST' %}
+            <div class="results-box">
+                <h2>검색 결과</h2>
+                
+                {% if results %}
+                    <ul>
+                        {% for item in results %}
+                        <li>
+                            <strong>{{ item.detail }}</strong>
+                            <br>
+                            (종류: {{ item.type }} / 용량: {{ item.volume }}ml / 도수: {{ item.alcohol_percent }})
+                            <br>
+                            <strong>가격: {{ "{:,.0f}원".format(item.price) }}</strong>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="no-results">입력하신 조건에 맞는 위스키를 찾지 못했습니다.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="button-wrapper">
+            <a href="{{ url_for('whisky_guide_page') }}" class="btn-primary">위스키 초보자를 위한 가이드로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
